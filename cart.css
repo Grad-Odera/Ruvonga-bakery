@@ -1,0 +1,218 @@
+/* ============================================================
+   Ruvonga Bakes — Cart Page Styles
+   ============================================================ */
+
+.cart-section,
+.checkout-section {
+    padding-top: 60px;
+    padding-bottom: 80px;
+}
+
+/* --- Checkout Steps (Shared with Checkout) --- */
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 50px;
+}
+
+.checkout-steps li {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkout-steps li.active {
+    color: var(--ink);
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #E6DFD1;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.checkout-steps li.active .step-num {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* --- Cart Table --- */
+.cart-table-wrapper {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+    margin-bottom: 30px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th {
+    background: var(--bg-hero-top);
+    padding: 18px;
+    text-align: left;
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 0.95rem;
+}
+
+.cart-table td {
+    padding: 18px;
+    border-bottom: 1px solid #F0EDF4;
+    vertical-align: middle;
+}
+
+.cart-product-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-product-info img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--bg-hero-top);
+}
+
+.cart-product-info h4 {
+    margin: 0;
+    font-family: 'Kalam', cursive;
+    font-size: 1.2rem;
+    color: var(--ink);
+}
+
+.qty-input {
+    width: 70px;
+    padding: 8px;
+    border: 1.5px solid #E6DFD1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+}
+
+.qty-input:focus {
+    border-color: var(--gold);
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    color: #D32F2F;
+}
+
+/* --- Cart Summary --- */
+.cart-summary {
+    max-width: 400px;
+    margin-left: auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.summary-row.total {
+    border-top: 2px solid #F0EDF4;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--ink);
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-decoration: underline;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+/* --- Empty State --- */
+.empty-cart {
+    text-align: center;
+    background: var(--white);
+    padding: 60px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+}
+
+.empty-cart h2 {
+    font-family: 'Kalam', cursive;
+    font-size: 2rem;
+    margin: 0 0 10px;
+}
+
+.empty-cart p {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .cart-table th {
+        display: none;
+    }
+
+    .cart-table td {
+        display: block;
+        border-bottom: none;
+        padding: 10px 18px;
+    }
+
+    .cart-table td:last-child {
+        border-bottom: 1px solid #F0EDF4;
+        padding-bottom: 20px;
+    }
+
+    .cart-product-info {
+        margin-bottom: 10px;
+    }
+
+    .cart-summary {
+        margin: 0 auto;
+    }
+
+    .checkout-steps {
+        gap: 15px;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,130 @@
+/* ============================================================
+   Ruvonga Bakes — Blog Page
+   ============================================================ */
+
+/* --- Blog Hero --- */
+.blog-hero {
+    background: linear-gradient(180deg, var(--bg-hero-top) 0%, var(--bg-hero-bottom) 100%);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.blog-hero h1 {
+    font-family: 'Kalam', cursive;
+    font-size: 4rem;
+    color: var(--ink);
+    margin: 10px 0 20px;
+}
+
+.blog-hero .lead {
+    color: var(--muted);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* --- Blog Section --- */
+.blog-section {
+    padding: 60px 0 80px;
+}
+
+/* --- Blog Grid --- */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* --- Blog Card --- */
+.blog-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(54, 31, 77, 0.1);
+}
+
+.blog-img {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-hero-top);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-img-placeholder {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--ink);
+    opacity: 0.7;
+}
+
+.blog-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.blog-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+    font-weight: 600;
+}
+
+.blog-title {
+    font-family: 'Kalam', cursive;
+    font-size: 1.6rem;
+    margin: 0 0 12px;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.blog-excerpt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    flex: 1;
+}
+
+.blog-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s ease;
+}
+
+.blog-link:hover {
+    gap: 12px;
+    color: var(--gold-hover);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .blog-hero h1 {
+        font-size: 3rem;
+    }
+
+    .blog-hero {
+        padding: 60px 0;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}

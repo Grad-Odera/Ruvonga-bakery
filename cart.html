@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruvonga Bakes - Your Basket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+        <main>
+            <!-- HEADER -->
+            <header class="site-header">
+                <div class="container nav">
+                    <a href="home.html" class="brand">
+                        <span class="brand-mark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <circle cx="22" cy="22" r="20"></circle>
+                                <path
+                                    d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                </path>
+                            </svg>
+                        </span>
+                        ruvonga bakes
+                    </a>
+                    <ul class="nav-links" id="primary-nav">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li class="account-mobile-link"><a href="/dashboard">Account</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="cart.html" class="cart-btn" aria-label="Cart"><i class="fa fa-shopping-cart"></i> <span
+                                class="cart-count" id="nav-cart-count">0</span></a>
+                        <a href="/login" class="btn btn-outline btn-sm nav-account-pill">Login</a>
+                        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-nav"
+                            aria-expanded="false"><i class="fa fa-bars"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CART SECTION -->
+            <section class="section cart-section">
+                <div class="container">
+                    <h1 class="section-title">Your Basket</h1>
+                    <p class="section-sub">Review your bakes before you check out.</p>
+
+                    <ol class="checkout-steps">
+                        <li class="active"><span class="step-num">1</span> Cart</li>
+                        <li><span class="step-num">2</span> Checkout</li>
+                        <li><span class="step-num">3</span> Done</li>
+                    </ol>
+
+                    <div class="cart-table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-body">
+                                <!-- JS populates this -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="cart-summary" id="cart-summary" style="display: none;">
+                        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">KES 0</span></div>
+                        <div class="summary-row"><span>Delivery</span><span id="cart-delivery">KES 0</span></div>
+                        <div class="summary-row total"><span>Total</span><span id="cart-total">KES 0</span></div>
+                        <a href="checkout.html" class="btn btn-primary"
+                            style="width:100%; margin-top:18px; text-align:center;">Proceed to Checkout</a>
+                        <a href="shop.html" class="back-link">Back to shopping</a>
+                    </div>
+
+                    <div class="empty-cart" id="empty-cart" style="display: none;">
+                        <h2>Your basket is empty</h2>
+                        <p>Looks like you haven't added any bakes yet.</p>
+                        <a href="shop.html" class="btn btn-primary" style="margin-top: 20px;">Go to Shop</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-bottom">© 2026 Ruvonga Bakes. All rights reserved.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const DELIVERY_FEE = 200;
+
+        function getCart() { return JSON.parse(localStorage.getItem('rvb_cart') || '[]'); }
+        function setCart(cart) { localStorage.setItem('rvb_cart', JSON.stringify(cart)); renderCart(); }
+
+        function renderCart() {
+            const cart = getCart();
+            const tbody = document.getElementById('cart-body');
+            const summaryDiv = document.getElementById('cart-summary');
+            const emptyDiv = document.getElementById('empty-cart');
+
+            document.getElementById('nav-cart-count').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            if (cart.length === 0) {
+                tbody.innerHTML = ''; summaryDiv.style.display = 'none'; emptyDiv.style.display = 'block'; return;
+            }
+
+            summaryDiv.style.display = 'block'; emptyDiv.style.display = 'none';
+            let subtotal = 0;
+
+            tbody.innerHTML = cart.map(item => {
+                const lineTotal = item.price * item.qty;
+                subtotal += lineTotal;
+                return `
+          <tr>
+            <td>
+              <div class="cart-product-info">
+                <img src="${item.img}" alt="${item.name}">
+                <h4>${item.name}</h4>
+              </div>
+            </td>
+            <td>KES ${item.price.toLocaleString()}</td>
+            <td><input type="number" class="qty-input" value="${item.qty}" min="1" data-id="${item.id}"></td>
+            <td style="font-weight: 700;">KES ${lineTotal.toLocaleString()}</td>
+            <td><button class="remove-btn" data-remove="${item.id}">✕</button></td>
+          </tr>
+        `;
+            }).join('');
+
+            document.getElementById('cart-subtotal').textContent = "KES " + subtotal.toLocaleString();
+            document.getElementById('cart-delivery').textContent = "KES " + DELIVERY_FEE.toLocaleString();
+            document.getElementById('cart-total').textContent = "KES " + (subtotal + DELIVERY_FEE).toLocaleString();
+
+            document.querySelectorAll('.qty-input').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const cart = getCart();
+                    const item = cart.find(i => i.id === e.target.dataset.id);
+                    if (item) {
+                        item.qty = Math.max(1, parseInt(e.target.value) || 1);
+                        setCart(cart);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    setCart(getCart().filter(i => i.id !== e.target.dataset.remove));
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+
+</html>

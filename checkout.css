@@ -1,0 +1,135 @@
+/* ============================================================
+   Ruvonga Bakes — Checkout Page Specific Styles
+   ============================================================ */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.checkout-form-wrap,
+.checkout-summary-wrap {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+}
+
+.form-title {
+    font-family: 'Kalam', cursive;
+    font-size: 1.8rem;
+    margin: 0 0 24px;
+    color: var(--ink);
+}
+
+/* --- Form Fields --- */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    padding: 14px;
+    border: 1.5px solid #E6DFD1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: var(--gold);
+}
+
+/* --- Order Items List --- */
+.order-items {
+    margin-bottom: 24px;
+    border-bottom: 1px solid #F0EDF4;
+    padding-bottom: 24px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.order-item-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.order-item-info img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--bg-hero-top);
+}
+
+.order-item-info h4 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: var(--ink);
+}
+
+.order-item-info span {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.order-item-price {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* --- Success State --- */
+.success-message {
+    text-align: center;
+    background: var(--white);
+    padding: 60px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(54, 31, 77, 0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-form-wrap,
+    .checkout-summary-wrap {
+        padding: 24px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

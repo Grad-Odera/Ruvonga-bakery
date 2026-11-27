@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Details - Ruvonga Bakes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="product.css" />
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+        <main>
+
+            <!-- ================= HEADER ================= -->
+            <header class="site-header">
+                <div class="container nav">
+                    <a href="home.html" class="brand">
+                        <span class="brand-mark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <circle cx="22" cy="22" r="20"></circle>
+                                <path
+                                    d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                </path>
+                            </svg>
+                        </span>
+                        ruvonga bakes
+                    </a>
+                    <ul class="nav-links" id="primary-nav">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html" class="active">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li class="account-mobile-link"><a href="/dashboard">Account</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="cart.html" class="cart-btn" aria-label="Cart">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span class="cart-count" id="nav-cart-count">0</span>
+                        </a>
+                        <a href="/login" class="btn btn-outline btn-sm nav-account-pill">Login</a>
+                        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-nav"
+                            aria-expanded="false"><i class="fa fa-bars"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= PRODUCT DETAILS ================= -->
+            <section class="section product-section">
+                <div class="container">
+
+                    <!-- Breadcrumbs -->
+                    <ul class="breadcrumb">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li class="active" id="breadcrumb-name">Loading...</li>
+                    </ul>
+
+                    <div class="product-detail-layout">
+
+                        <!-- Left: Image -->
+                        <div class="product-detail-image-wrap">
+                            <div class="product-detail-image">
+                                <img id="detail-img" src="" alt="Product Image">
+                            </div>
+                        </div>
+
+                        <!-- Right: Info & Form -->
+                        <div class="product-detail-info">
+                            <span class="product-cat" id="detail-cat">Category</span>
+                            <h1 class="product-detail-title" id="detail-name">Product Name</h1>
+                            <p class="product-detail-price" id="detail-price">KES 0</p>
+
+                            <div class="product-detail-desc" id="detail-desc">
+                                Product description will load here.
+                            </div>
+
+                            <!-- Add to Cart Form -->
+                            <form class="add-to-cart-form" id="add-to-cart-form">
+                                <div class="qty-selector">
+                                    <label for="qty">Quantity:</label>
+                                    <input type="number" id="qty" value="1" min="1">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg" id="add-btn">
+                                    Add to Cart
+                                </button>
+                            </form>
+
+                            <!-- Extra Info (Matches original document tone) -->
+                            <div class="product-meta">
+                                <p><i class="fa fa-clock-o"></i> Baked fresh daily in small batches.</p>
+                                <p><i class="fa fa-truck"></i> Nairobi-wide delivery. Same-day before noon.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= FOOTER ================= -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <div class="brand">
+                                <span class="brand-mark">
+                                    <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round">
+                                        <circle cx="22" cy="22" r="20"></circle>
+                                        <path
+                                            d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="footer-brand-text">ruvonga<span>bakes</span></span>
+                            </div>
+                            <p>Small-batch bakes from a Nairobi kitchen. Big flavour. Made by hand.</p>
+                            <div class="socials">
+                                <a href="https://www.instagram.com/ruvongabakes" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                        <circle cx="12" cy="12" r="4"></circle>
+                                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                                    </svg>
+                                </a>
+                                <a href="https://www.tiktok.com/@ruvongabakes" target="_blank" rel="noopener noreferrer"
+                                    aria-label="TikTok">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.5a8.16 8.16 0 0 0 4.77 1.52V6.69h-1.84z">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Shop</h4>
+                            <ul>
+                                <li><a href="shop.html">Full Menu</a></li>
+                                <li><a href="shop.html">Bomboloni</a></li>
+                                <li><a href="shop.html">Cinnamon Rolls</a></li>
+                                <li><a href="shop.html">Loaf Cakes</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>About</h4>
+                            <ul>
+                                <li><a href="about.html">Our Story</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Account</h4>
+                            <ul>
+                                <li><a href="/login">Login</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">© 2026 Ruvonga Bakes. All rights reserved.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // 1. Product Data (Exact text from your original shop document)
+        const productDatabase = {
+            "vanilla-muffin-8": { name: "Vanilla Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Soft vanilla crumb, lightly sweet. A reliable everyday muffin.", img: "8" },
+            "blueberry-muffin-9": { name: "Blueberry Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Bursts of fresh blueberry through tender vanilla crumb.", img: "9" },
+            "chocolate-muffin-10": { name: "Chocolate Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Rich, fudgy double-chocolate. For the days you have earned it.", img: "10" },
+            "oreo-muffin-11": { name: "Oreo Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Cookies-and-cream inside a muffin -- need we say more?", img: "11" },
+            "banana-bread-muffin-12": { name: "Banana Bread Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Ripe-banana sweet, soft tender crumb. Lunchbox classic.", img: "12" },
+            "carrot-muffin-13": { name: "Carrot Muffin", price: "100", cat: "Muffins & Cupcakes", desc: "Spiced carrot muffin with raisins and walnut. Wholesome but indulgent.", img: "13" },
+            "vanilla-loaf-1kg-14": { name: "Vanilla Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "Tall, soft vanilla loaf -- perfect for tea, slicing, or building a celebration cake.", img: "14" },
+            "classic-fudge-brownie-21": { name: "Classic Fudge Brownie", price: "200", cat: "Cookies & Brownies", desc: "Dense, fudgy, crackle-topped. The chocolate hit you actually wanted.", img: "21" },
+            "blueberry-loaf-1kg-15": { name: "Blueberry Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "Vanilla loaf laced with fresh blueberries. Holds up overnight.", img: "15" },
+            "chocolate-chip-loaf-1kg-16": { name: "Chocolate Chip Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "Deep, dark chocolate loaf with a glossy crumb.", img: "16" },
+            "oreo-loaf-1kg-17": { name: "Oreo Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "Vanilla loaf with crushed Oreo through the batter and a cookie-crumb top.", img: "17" },
+            "banana-bread-loaf-1kg-18": { name: "Banana Bread Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "The full kilo of Sunday banana bread -- moist, dense, a little spiced.", img: "18" },
+            "carrot-loaf-1kg-19": { name: "Carrot Loaf 1kg", price: "950", cat: "Loaf Cakes", desc: "Spiced carrot loaf, generous with walnut. Best with cream cheese on the side.", img: "19" },
+            "brown-butter-choc-chunk-cookie-20": { name: "Brown Butter Choc Chunk Cookie", price: "160", cat: "Cookies & Brownies", desc: "Crispy edges, chewy middle, generous chunks of dark chocolate.", img: "20" },
+            "bomboloni-box-of-3-1": { name: "Bomboloni Box of 3", price: "630", cat: "Bomboloni", desc: "Three warm, pillowy filled doughnuts. The perfect afternoon pick-me-up.", img: "1" },
+            "bomboloni-box-of-4-2": { name: "Bomboloni Box of 4", price: "830", cat: "Bomboloni", desc: "Four fluffy bomboloni -- perfect for sharing (or not). Mix the fillings or pick a favourite.", img: "2" },
+            "bomboloni-box-of-6-3": { name: "Bomboloni Box of 6", price: "1,250", cat: "Bomboloni", desc: "Six warm, pillowy filled doughnuts in a kraft box. Most-loved for office mornings and birthday surprises.", img: "3" },
+            "classic-cinnamon-roll-4": { name: "Classic Cinnamon Roll", price: "150", cat: "Cinnamon Rolls", desc: "Buttery cinnamon swirl baked golden, finished with a hint of glaze. The original.", img: "4" },
+            "oreo-cinnamon-roll-5": { name: "Oreo Cinnamon Roll", price: "250", cat: "Cinnamon Rolls", desc: "Cookies-and-cream cinnamon roll with crushed Oreo baked through every soft swirl.", img: "5" },
+            "biscoff-cinnamon-roll-6": { name: "Biscoff Cinnamon Roll", price: "250", cat: "Cinnamon Rolls", desc: "Caramelised speculoos cinnamon roll -- deep, toasty, lightly spiced.", img: "6" }
+        };
+
+        // 2. Load Product from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        let currentProduct = null;
+
+        if (productId && productDatabase[productId]) {
+            currentProduct = { id: productId, ...productDatabase[productId] };
+
+            // Update DOM Elements
+            document.getElementById('breadcrumb-name').textContent = currentProduct.name;
+            document.getElementById('detail-name').textContent = currentProduct.name;
+            document.getElementById('detail-price').textContent = "KES " + currentProduct.price;
+            document.getElementById('detail-cat').textContent = currentProduct.cat;
+            document.getElementById('detail-desc').textContent = currentProduct.desc;
+
+            // Use the live Odoo Image
+            document.getElementById('detail-img').src = "https://ruvongabakes.com/web/image/product.template/" + currentProduct.img + "/image_256";
+
+            document.title = currentProduct.name + " - Ruvonga Bakes";
+        } else {
+            // Error fallback
+            document.getElementById('breadcrumb-name').textContent = "Not Found";
+            document.getElementById('detail-name').textContent = "Product not found";
+            document.getElementById('detail-desc').textContent = "We couldn't find the product you were looking for.";
+            document.getElementById('add-btn').style.display = 'none';
+        }
+
+        // 3. Add to Cart Logic
+        document.getElementById('add-to-cart-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!currentProduct) {
+                return;
+            }
+
+            const qty = parseInt(document.getElementById('qty').value) || 1;
+            const cart = JSON.parse(localStorage.getItem('rvb_cart') || '[]');
+
+            // Check if already in cart
+            const existing = cart.find(item => item.id === currentProduct.id);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: parseInt(currentProduct.price.replace(/,/g, '')), // Remove comma for math
+                    img: "https://ruvongabakes.com/web/image/product.template/" + currentProduct.img + "/image_256",
+                    qty: qty
+                });
+            }
+
+            localStorage.setItem('rvb_cart', JSON.stringify(cart));
+            window.dispatchEvent(new Event('rvb:cart-updated'));
+
+            // Update Button UI
+            const btn = document.getElementById('add-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Added to Cart ✓';
+            btn.style.background = '#25d366'; // WhatsApp Green for success
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

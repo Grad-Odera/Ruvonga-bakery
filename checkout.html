@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruvonga Bakes - Checkout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+        <main>
+            <!-- HEADER -->
+            <header class="site-header">
+                <div class="container nav">
+                    <a href="home.html" class="brand">
+                        <span class="brand-mark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                <circle cx="22" cy="22" r="20"></circle>
+                                <path
+                                    d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                </path>
+                            </svg>
+                        </span>
+                        ruvonga bakes
+                    </a>
+                    <ul class="nav-links" id="primary-nav">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li class="account-mobile-link"><a href="/dashboard">Account</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="cart.html" class="cart-btn" aria-label="Cart"><i class="fa fa-shopping-cart"></i> <span class="cart-count"
+                                id="nav-cart-count">0</span></a>
+                        <a href="/login" class="btn btn-outline btn-sm nav-account-pill">Login</a>
+                        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-nav"
+                            aria-expanded="false"><i class="fa fa-bars"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CHECKOUT SECTION -->
+            <section class="section checkout-section">
+                <div class="container">
+                    <h1 class="section-title">Checkout</h1>
+                    <p class="section-sub">Tell us where to send the bakes.</p>
+
+                    <ol class="checkout-steps">
+                        <li><span class="step-num">1</span> Cart</li>
+                        <li class="active"><span class="step-num">2</span> Checkout</li>
+                        <li><span class="step-num">3</span> Done</li>
+                    </ol>
+
+                    <div class="checkout-layout">
+
+                        <!-- Left: Form -->
+                        <div class="checkout-form-wrap">
+                            <form id="checkout-form">
+                                <h2 class="form-title">Delivery Details</h2>
+
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="name">Full Name *</label>
+                                        <input type="text" id="name" required placeholder="Jane Doe">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" required placeholder="07XX XXX XXX">
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="method">Delivery Method *</label>
+                                    <select id="method">
+                                        <option value="delivery">Delivery (Nairobi — KES 200)</option>
+                                        <option value="pickup">Pickup (Free)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-field" id="address-field">
+                                    <label for="address">Delivery Address *</label>
+                                    <textarea id="address" rows="3"
+                                        placeholder="Estate / Street / Building / House No."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary"
+                                    style="width:100%; margin-top: 20px;">Place Order</button>
+                            </form>
+                        </div>
+
+                        <!-- Right: Order Summary -->
+                        <div class="checkout-summary-wrap">
+                            <h2 class="form-title">Your Order</h2>
+                            <div class="order-items" id="order-items">
+                                <!-- JS populates this -->
+                            </div>
+
+                            <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">KES 0</span></div>
+                            <div class="summary-row"><span>Delivery</span><span id="sum-delivery">KES 0</span></div>
+                            <div class="summary-row total"><span>Total</span><span id="sum-total">KES 0</span></div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-bottom">© 2026 Ruvonga Bakes. All rights reserved.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const DELIVERY_FEE = 200;
+        let cart = [];
+
+        function getCart() { return JSON.parse(localStorage.getItem('rvb_cart') || '[]'); }
+        function money(amount) { return 'KES ' + amount.toLocaleString(); }
+
+        function renderSummary() {
+            cart = getCart();
+            const itemsContainer = document.getElementById('order-items');
+
+            document.getElementById('nav-cart-count').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="color: var(--muted);">Your cart is empty.</p>';
+                document.getElementById('checkout-form').style.display = 'none';
+                return;
+            }
+
+            let subtotal = 0;
+            itemsContainer.innerHTML = cart.map(item => {
+                subtotal += item.price * item.qty;
+                return `
+          <div class="order-item">
+            <div class="order-item-info">
+              <img src="${item.img}" alt="${item.name}">
+              <div>
+                <h4>${item.name}</h4>
+                <span>Qty: ${item.qty}</span>
+              </div>
+            </div>
+            <span class="order-item-price">${money(item.price * item.qty)}</span>
+          </div>
+        `;
+            }).join('');
+
+            const method = document.getElementById('method').value;
+            const delivery = method === 'pickup' ? 0 : DELIVERY_FEE;
+            const total = subtotal + delivery;
+
+            document.getElementById('sum-subtotal').textContent = money(subtotal);
+            document.getElementById('sum-delivery').textContent = money(delivery);
+            document.getElementById('sum-total').textContent = money(total);
+        }
+
+        document.getElementById('method').addEventListener('change', (e) => {
+            const addressField = document.getElementById('address-field');
+            const addressInput = document.getElementById('address');
+            if (e.target.value === 'pickup') {
+                addressField.style.display = 'none';
+                addressInput.required = false;
+            } else {
+                addressField.style.display = 'block';
+                addressInput.required = true;
+            }
+            renderSummary();
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.textContent = 'Placing Order...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                localStorage.removeItem('rvb_cart');
+                window.dispatchEvent(new Event('rvb:cart-updated'));
+
+                document.querySelector('.checkout-section .container').innerHTML = `
+          <div class="success-message">
+            <i class="fa fa-check-circle" style="font-size: 4rem; color: #25d366; margin-bottom: 20px;"></i>
+            <h1 class="section-title">Order Placed!</h1>
+            <p class="section-sub">Thank you, ${document.getElementById('name').value}. Your bakes are on the way.</p>
+            <p style="color: var(--muted); margin-bottom: 30px;">We will send a confirmation to ${document.getElementById('phone').value} shortly.</p>
+            <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+          </div>
+        `;
+                window.scrollTo(0, 0);
+            }, 1500);
+        });
+
+        document.addEventListener('DOMContentLoaded', renderSummary);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruvonga Bakes - Blog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="blog.css" />
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+        <main>
+
+            <!-- HEADER -->
+            <header class="site-header">
+                <div class="container nav">
+                    <a href="home.html" class="brand">
+                        <span class="brand-mark">
+                            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round">
+                                <circle cx="22" cy="22" r="20"></circle>
+                                <path
+                                    d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                </path>
+                            </svg>
+                        </span>
+                        ruvonga bakes
+                    </a>
+                    <ul class="nav-links" id="primary-nav">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html" class="active">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li class="account-mobile-link"><a href="/dashboard">Account</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="cart.html" class="cart-btn" aria-label="Cart"><i class="fa fa-shopping-cart"></i> <span class="cart-count"
+                                id="nav-cart-count">0</span></a>
+                        <a href="/login" class="btn btn-outline btn-sm nav-account-pill">Login</a>
+                        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="primary-nav"
+                            aria-expanded="false"><i class="fa fa-bars"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- BLOG HERO -->
+            <section class="blog-hero">
+                <div class="container">
+                    <span class="tagline">From our kitchen</span>
+                    <h1>The Ruvonga Blog</h1>
+                    <p class="lead">Behind-the-scenes stories, baking tips, and the occasional recipe we're brave enough
+                        to share.</p>
+                </div>
+            </section>
+
+            <!-- BLOG GRID -->
+            <section class="section blog-section">
+                <div class="container">
+                    <div class="blog-grid">
+
+                        <!-- Post 1 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[donut]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">May 2, 2026 &mdash; 4 min read</p>
+                                <h3 class="blog-title">The Bomboloni That Started It All</h3>
+                                <p class="blog-excerpt">How a late-night craving turned into 300 bomboloni a week -- and
+                                    the one filling that almost broke us.</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[bread]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">April 18, 2026 &mdash; 3 min read</p>
+                                <h3 class="blog-title">Cinnamon Roll Secrets We Swore We'd Never Tell</h3>
+                                <p class="blog-excerpt">The resting time, the butter ratio, and why our rolls are softer
+                                    than yours. (Sorry, not sorry.)</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[cupcake]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">April 5, 2026 &mdash; 5 min read</p>
+                                <h3 class="blog-title">Why Your Muffins Are Flat (And Ours Aren't)</h3>
+                                <p class="blog-excerpt">The golden-dome muffin top is not an accident. Here are the
+                                    three things most home bakers get wrong.</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 4 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[birthday]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">March 22, 2026 &mdash; 4 min read</p>
+                                <h3 class="blog-title">The Perfect Gift Box: A Guide</h3>
+                                <p class="blog-excerpt">Birthdays, apologies, "just because" -- how to build the
+                                    ultimate Ruvonga gift box for any occasion.</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 5 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[chocolate]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">March 10, 2026 &mdash; 3 min read</p>
+                                <h3 class="blog-title">Brown Butter: The Ingredient That Changes Everything</h3>
+                                <p class="blog-excerpt">It takes 4 extra minutes and transforms cookies from "good" to
+                                    "where has this been all my life."</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                        <!-- Post 6 -->
+                        <article class="blog-card">
+                            <div class="blog-img">
+                                <span class="blog-img-placeholder">[camera]</span>
+                            </div>
+                            <div class="blog-body">
+                                <p class="blog-meta">February 28, 2026 &mdash; 6 min read</p>
+                                <h3 class="blog-title">A Day in the Ruvonga Kitchen</h3>
+                                <p class="blog-excerpt">5 AM alarms, flour-covered everything, and the soundtrack that
+                                    keeps us going. A peek behind the scenes.</p>
+                                <a href="blog.html" class="blog-link">Read more <i class="fa fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <div class="brand">
+                                <span class="brand-mark"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round">
+                                        <circle cx="22" cy="22" r="20"></circle>
+                                        <path
+                                            d="M22 8 a14 14 0 0 1 0 28 a11 11 0 0 1 0 -22 a8 8 0 0 1 0 16 a5 5 0 0 1 0 -10 a2 2 0 0 1 0 4">
+                                        </path>
+                                    </svg></span>
+                                <span class="footer-brand-text">ruvonga<span>bakes</span></span>
+                            </div>
+                            <p>Small-batch bakes from a Nairobi kitchen. Big flavour. Made by hand.</p>
+                            <div class="socials">
+                                <a href="https://www.instagram.com/ruvongabakes" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                        <circle cx="12" cy="12" r="4"></circle>
+                                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                                    </svg></a>
+                                <a href="https://www.tiktok.com/@ruvongabakes" target="_blank" rel="noopener noreferrer"
+                                    aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.5a8.16 8.16 0 0 0 4.77 1.52V6.69h-1.84z">
+                                        </path>
+                                    </svg></a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Shop</h4>
+                            <ul>
+                                <li><a href="shop.html">Full Menu</a></li>
+                                <li><a href="shop.html">Bomboloni</a></li>
+                                <li><a href="shop.html">Cinnamon Rolls</a></li>
+                                <li><a href="shop.html">Loaf Cakes</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>About</h4>
+                            <ul>
+                                <li><a href="about.html">Our Story</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Account</h4>
+                            <ul>
+                                <li><a href="/login">Login</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">© 2026 Ruvonga Bakes. All rights reserved.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
